@@ -2,11 +2,11 @@
 
 Landing page and menu for RAFAC tools. Static HTML/CSS (Material Design 3, RAF blue, light/dark), no build step.
 
-- **Web sub-apps** live in sub-directories of the same domain, e.g. `/planner/` ([rafactools-planner](https://github.com/kolonuk/rafactools-planner)). Route them with your reverse proxy.
+- **Web apps** are listed as cards. The Planner card links to its GitHub page ([rafactools-planner](https://github.com/kolonuk/rafactools-planner)); each squadron runs its own copy.
 - **Chrome extensions** link out to the Chrome Web Store.
 
-## Adding a sub-app
-Add an entry to the `apps` array in `index.html` (title, glyph, `href: "/yourapp/"`, desc).
+## Adding an app
+Add an entry to the `apps` array in `index.html` (title, glyph, `href`, optional `action` label, desc). Cards open in a new tab.
 
 ## Local preview
 ```bash
@@ -25,4 +25,4 @@ build, smoke-test, Trivy scan, push to GHCR (`:latest` + `:main-<sha>`), then di
 "1. Deploy docker stack" workflow. Requires the repo secret `DADOCK_DEPLOY_TOKEN` (fine-grained PAT,
 Actions:write on `kolonuk/dadock`); without it the step skips with a reminder.
 
-dadock still needs a service entry for `ghcr.io/kolonuk/rafactools:latest` serving `/`, with `/planner/` routed to the planner service.
+dadock still needs a service entry for `ghcr.io/kolonuk/rafactools:latest` serving `/`.
