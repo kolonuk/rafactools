@@ -9,11 +9,11 @@ FROM nginxinc/nginx-unprivileged:1.31-alpine
 # which fails this repo's own Trivy gate on every build — the image never
 # reaches GHCR. apk upgrade here, not a newer base tag, because the tag
 # itself will lag again; this stays correct as long as Alpine's own
-# security repo does. Root only for the upgrade — USER nginx (same user the
+# security repo does. Root only for the upgrade — USER 101 (the nginx user, same user the
 # base image already runs as) before anything else.
-USER root
+USER 0
 RUN apk update && apk upgrade --no-cache
-USER nginx
+USER 101
 
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY index.html /usr/share/nginx/html/
