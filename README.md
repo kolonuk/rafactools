@@ -8,4 +8,4 @@ Add or change a card in the `apps` or `extensions` array in `index.html`.
 docker compose up --build   # http://localhost:8080
 ```
 
-Pushes to `main` build and publish the image to `ghcr.io/kolonuk/rafactools`.
+Pushes to `main` build and publish one image, tagged `main-<commit>`, to `ghcr.io/kolonuk/rafactools`. Only the newest three are kept.

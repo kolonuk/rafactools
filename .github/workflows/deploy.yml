@@ -122,3 +122,34 @@ jobs:
           tags: |
             ${{ steps.meta.outputs.image_ref }}
           cache-from: type=gha
+
+  # Keep only the newest three images in the registry. Each image is a tagged
+  # version plus the untagged layers pushed just before it; layers older than
+  # the third-newest image (with a margin) go with the old tags.
+  cleanup:
+    needs: build
+    name: Keep the last 3 images
+    runs-on: ubuntu-24.04
+    continue-on-error: true
+    permissions:
+      packages: write
+    steps:
+      - name: Delete older image versions
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          set -euo pipefail
+          api="/users/${OWNER}/packages/container/rafactools/versions"
+          gh api --paginate "${api}?per_page=100" --jq '.[]' | jq -s '.' > versions.json
+          cutoff="$(jq -r '[.[] | select(.metadata.container.tags | length > 0)] | sort_by(.created_at) | reverse | .[2].created_at // empty' versions.json)"
+          [ -n "$cutoff" ] || { echo "three images or fewer: nothing to delete"; exit 0; }
+          margin="$(date -u -d "${cutoff} - 10 minutes" +%Y-%m-%dT%H:%M:%SZ)"
+          jq -r --arg cutoff "$cutoff" --arg margin "$margin" '
+            .[] | select(
+              ((.metadata.container.tags | length) > 0 and .created_at < $cutoff)
+              or ((.metadata.container.tags | length) == 0 and .created_at < $margin)
+            ) | .id' versions.json | while read -r id; do
+            echo "deleting version ${id}"
+            gh api -X DELETE "${api}/${id}"
+          done
