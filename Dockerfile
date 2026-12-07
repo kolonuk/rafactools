@@ -1,6 +1,4 @@
-# Static launcher served by unprivileged nginx (UID 101, port 8080). The
-# planner and any other sub-app are separate services routed by sub-path in
-# the dadock stack; this image only serves the menu at /.
+# Static launcher page served by unprivileged nginx (UID 101, port 8080).
 FROM nginxinc/nginx-unprivileged:1.31-alpine
 
 # The base image's own baked-in Alpine packages lag behind the upstream

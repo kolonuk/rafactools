@@ -1,4 +1,4 @@
-# Local dev only. Production runs as a service in the dadock stack.
+# Local dev only.
 services:
   app:
     build: .

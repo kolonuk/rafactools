@@ -1,6 +1,5 @@
 # Lints, builds, smoke-tests and scans the image, then pushes the immutable
-# main-<sha12> tag to GHCR. dadock's reconciler pins that tag; nothing here
-# deploys.
+# main-<sha12> tag to GHCR.
 name: Build and push
 
 on:
