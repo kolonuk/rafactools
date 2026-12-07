@@ -16,6 +16,8 @@ body{margin:0;background:var(--surface);color:var(--on-surface);font:16px/1.5 Ro
 .brand{height:44px;width:auto}
 .logo{width:28px;height:28px;fill:currentColor}
 main{max-width:960px;margin:0 auto;padding:16px}
+.notice{margin-top:16px;padding:12px 16px;border-radius:12px;background:var(--primary-container);color:var(--on-primary-container);font-size:14px}
+.notice[hidden]{display:none}
 .hero{padding:32px 0 8px}
 .hero h2{font-size:32px;font-weight:400;margin:0 0 4px}
 .hero p{margin:0;color:var(--on-surface-variant)}

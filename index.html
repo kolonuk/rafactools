@@ -17,6 +17,7 @@
   <h1>RAFAC Tools</h1>
 </header>
 <main>
+  <div class="notice" id="ai-notice" role="note" hidden>AI-generated search results can be incorrect. Please read each GitHub project thoroughly before deciding whether it is right for you.</div>
   <section class="hero">
     <h2>Tools for your squadron</h2>
     <p>Some quick tools that may assist some squadrons or other youth groups. Not affiliated with MOD, RAF or RAFAC</p>
@@ -35,6 +36,8 @@
   <p class="quiet"><a href="/planner/">Planner sign-in</a></p>
 </footer>
 <script>
+// Visitors arriving from Google AI results (?googsrc=ai-uk etc.) get a caution.
+if (/^ai(-|$)/.test(new URLSearchParams(location.search).get("googsrc") || "")) document.getElementById("ai-notice").hidden = false;
 // To add a sub-app: create a sub-directory (e.g. /newapp/) and add an entry here.
 const apps = [
   { title: "Planner", glyph: "📅", href: "https://github.com/kolonuk/rafactools-planner",
