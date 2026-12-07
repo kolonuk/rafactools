@@ -11,8 +11,10 @@ FROM nginxinc/nginx-unprivileged:1.31-alpine
 # itself will lag again; this stays correct as long as Alpine's own
 # security repo does. Root only for the upgrade — USER 101 (the nginx user, same user the
 # base image already runs as) before anything else.
+# Changes every CI run so a cached layer never freezes an old package set.
+ARG APK_REFRESH=0
 USER 0
-RUN apk update && apk upgrade --no-cache
+RUN echo "refresh ${APK_REFRESH}" >/dev/null && apk update && apk upgrade --no-cache
 USER 101
 
 COPY nginx.conf /etc/nginx/conf.d/default.conf

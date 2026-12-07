@@ -81,6 +81,7 @@ jobs:
           context: .
           file: Dockerfile
           load: true
+          build-args: APK_REFRESH=${{ github.run_id }}
           tags: ${{ steps.meta.outputs.image_ref }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
@@ -119,6 +120,7 @@ jobs:
           context: .
           file: Dockerfile
           push: true
+          build-args: APK_REFRESH=${{ github.run_id }}
           tags: |
             ${{ steps.meta.outputs.image_ref }}
           cache-from: type=gha
