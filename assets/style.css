@@ -25,6 +25,11 @@ main{max-width:960px;margin:0 auto;padding:16px}
 .card:hover,.card:focus-visible{box-shadow:0 4px 12px var(--shadow);transform:translateY(-2px)}
 .card:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
 .icon{display:grid;place-items:center;width:48px;height:48px;border-radius:12px;background:var(--primary-container);color:var(--on-primary-container);font-size:24px}
+.icon.has-img{background:none;overflow:hidden}
+.icon img{width:48px;height:48px;border-radius:12px;display:block}
+.section-sub{margin:-4px 0 12px;color:var(--on-surface-variant);font-size:14px}
+.card.disabled{opacity:.5;filter:grayscale(1);cursor:not-allowed;pointer-events:none}
+.card.disabled .action{background:var(--outline-variant);color:var(--on-surface-variant)}
 .card h4{margin:8px 0 0;font-size:20px;font-weight:500}
 .card p{margin:0;flex:1;color:var(--on-surface-variant);font-size:14px}
 .action{align-self:flex-start;margin-top:8px;padding:8px 20px;border-radius:20px;background:var(--primary);color:var(--on-primary);font-size:14px;font-weight:500}

@@ -19,7 +19,7 @@
 <main>
   <section class="hero">
     <h2>Tools for your squadron</h2>
-    <p>Pick a tool to get started.</p>
+    <p>Some quick tools that may assist some squadrons or other youth groups. Not affiliated with MOD, RAF or RAFAC</p>
   </section>
   <section aria-labelledby="apps-h">
     <h3 id="apps-h" class="section-title">Web apps</h3>
@@ -27,13 +27,11 @@
   </section>
   <section aria-labelledby="ext-h">
     <h3 id="ext-h" class="section-title">Chrome extensions</h3>
+    <p class="section-sub">Additional, unofficial 3rd party chrome extensions, developed by other like-minded individuals</p>
     <div class="grid" id="extensions"></div>
   </section>
 </main>
-<footer id="about">
-  <h3 class="section-title">About</h3>
-  <p>RAFAC Tools is an unofficial, open-source collection of tools for RAFAC volunteers. It is not endorsed by the RAF or the Ministry of Defence.
-  Source and issues: <a href="https://github.com/kolonuk/rafactools">github.com/kolonuk/rafactools</a>.</p>
+<footer>
   <p class="quiet"><a href="/planner/">Planner sign-in</a></p>
 </footer>
 <script>
@@ -41,14 +39,20 @@
 const apps = [
   { title: "Planner", glyph: "📅", href: "https://github.com/kolonuk/rafactools-planner",
     action: "View on GitHub",
-    desc: "Build monthly parade-night programmes and export them as PDF. Run your own copy for your squadron." }
+    desc: "Build monthly parade-night programmes and export them as PDF. Run your own copy for your squadron." },
+  { title: "Virtual Radio Lessons", glyph: "📻", href: "https://github.com/kolonuk/rafac-radios",
+    action: "View on GitHub",
+    desc: "Run simulated radio communication lessons with push-to-talk." },
+  { title: "JI/Admin Order Builder", glyph: "📝", disabled: true,
+    action: "Not available",
+    desc: "Build JI and admin orders." }
 ];
 const extensions = [
-  { title: "RAFAC Cadet Training Tracker", glyph: "✅",
+  { title: "RAFAC Cadet Training Tracker", img: "assets/ext-tracker.png",
     href: "https://chromewebstore.google.com/detail/rafac-cadet-training-trac/lfcpopdndlpobnbpbfaincpgeacclmfc",
     action: "Open in Chrome Web Store",
     desc: "Track cadet training progress directly in your browser." },
-  { title: "RAFAC Dashy", glyph: "📊",
+  { title: "RAFAC Dashy", img: "assets/ext-dashy.png",
     href: "https://chromewebstore.google.com/detail/rafac-dashy/hgjcgegcoemljmiacbcncfjadbfgfefc",
     action: "Open in Chrome Web Store",
     desc: "A friendlier dashboard for RAFAC systems." }
@@ -67,11 +71,14 @@ for (const id of ["atc-logo"]) {
 function render(id, items, external) {
   const el = document.getElementById(id);
   for (const it of items) {
-    const a = document.createElement("a");
+    const a = document.createElement(it.disabled ? "div" : "a");
     a.className = "card";
-    a.href = it.href;
-    if (external) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
-    const ic = document.createElement("span"); ic.className = "icon"; ic.textContent = it.glyph; ic.setAttribute("aria-hidden","true");
+    if (it.disabled) { a.classList.add("disabled"); a.setAttribute("aria-disabled","true"); }
+    else a.href = it.href;
+    if (external && !it.disabled) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+    const ic = document.createElement("span"); ic.className = "icon"; ic.setAttribute("aria-hidden","true");
+    if (it.img) { ic.classList.add("has-img"); const im = document.createElement("img"); im.src = it.img; im.alt = ""; im.width = 48; im.height = 48; ic.append(im); }
+    else ic.textContent = it.glyph;
     const h = document.createElement("h4"); h.textContent = it.title;
     const p = document.createElement("p"); p.textContent = it.desc;
     const act = document.createElement("span"); act.className = "action";
